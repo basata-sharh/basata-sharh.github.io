@@ -161,6 +161,7 @@ section.ar-dl-hero:before{content:"";position:absolute;inset-inline-start:-46px;
   }
   function ensure(){
     var id=slug();
+    window.__aiDbg={slug:id,hash:location.hash,h1:((document.querySelector('main h1')||document.querySelector('h1')||{}).textContent||'').trim().slice(0,40),bar:!!document.getElementById('ai-open')};
     var old=document.getElementById('ai-open');
     if(!id){ if(old && old.closest('section.ai')) old.closest('section.ai').remove(); return; }
     if(document.querySelector('form input[type="tel"]')){ if(old&&old.closest('section.ai')) old.closest('section.ai').remove(); return; }
@@ -182,6 +183,7 @@ section.ar-dl-hero:before{content:"";position:absolute;inset-inline-start:-46px;
   window.addEventListener('popstate',schedule);
   document.addEventListener('DOMContentLoaded',schedule);
   new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true});
+  setInterval(ensure,800);
   schedule();
 })();</script>
 </body>
