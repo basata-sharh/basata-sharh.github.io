@@ -82,6 +82,30 @@ section.ar-dl-hero:before{content:"";position:absolute;inset-inline-start:-46px;
 .ar-dl-hero-count{margin:3px 0 0;font-size:11.5px;line-height:1.7;color:rgba(251,246,231,.6);text-align:center}
 .ar-dl-hero-more{display:block;margin-top:9px;text-align:center;font-size:12.5px;color:rgba(251,246,231,.9);text-decoration:underline;text-underline-offset:3px}
 @media (min-width:560px){section.ar-dl-hero{padding:24px 24px 20px}.ar-dl-hero-actions{flex-direction:row;align-items:center}.ar-dl-hero-btn{width:auto;min-width:260px}.ar-dl-hero-meta{text-align:start}}
+
+.ai{margin:16px 0 6px}
+.ai-open{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;background:#114836;color:#f7f1e3;border:0;border-radius:14px;padding:16px 18px;font-family:inherit;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 8px 20px rgba(17,72,54,.22)}
+.ai-open:hover{filter:brightness(1.07)}
+.ai-open .ai-ico{color:#c9a227;font-size:17px}
+.ai-open .ai-label{color:#f7f1e3;font-weight:700}
+.ai-hint{margin:8px 0 0;font-size:12.5px;color:#4f645d;text-align:center}
+.ai-panel{margin-top:14px;border:1px solid rgba(17,72,54,.14);background:#fffdf7;border-radius:14px;padding:16px}
+.ai-panel[hidden]{display:none}
+.ai-label{display:block;font-size:13px;font-weight:600;color:#4f645d}
+.ai-input{width:100%;margin-top:6px;padding:11px 12px;border:1px solid rgba(17,72,54,.14);border-radius:10px;background:#fff;color:#1b2b26;font-family:inherit;font-size:16px;line-height:1.7;resize:vertical}
+.ai-row{margin-top:10px}
+.ai-send{background:#114836;color:#f7f1e3;border:0;border-radius:10px;padding:10px 22px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.ai-send[disabled]{opacity:.6;cursor:default}
+.ai-note{margin:8px 0 0;font-size:12px;line-height:1.7;color:#4f645d}
+.ai-out{margin-top:4px}
+.ai-wait{margin:12px 0 0;font-size:13.5px;color:#4f645d}
+.ai-err{margin:12px 0 0;font-size:13.5px;color:#8a2d1f;background:rgba(138,45,31,.07);border-radius:10px;padding:10px 12px}
+.ai-answer{margin-top:14px;border-top:1px solid rgba(17,72,54,.14);padding-top:12px}
+.ai-text{margin:0;font-size:15px;line-height:2;white-space:pre-wrap;color:#1b2b26}
+.ai-bar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ai-btn{background:transparent;border:1px solid rgba(17,72,54,.14);border-radius:9px;padding:7px 14px;font-family:inherit;font-size:12.5px;color:#114836;cursor:pointer}
+.ai-msg p{margin:0 0 8px;font-size:14px}
+.ai-link{font-weight:700}
 </style>
 </head>
 <body>
@@ -113,5 +137,46 @@ section.ar-dl-hero:before{content:"";position:absolute;inset-inline-start:-46px;
             }
         }, 9000);
     </script>
+
+<script>(function(){
+  var MARK='<section class="ai" aria-label="مساعد الدرس"><button class="ai-open" type="button" id="ai-open" aria-expanded="false" aria-controls="ai-panel"><span class="ai-ico" aria-hidden="true">&#10022;</span><span class="ai-label">اسأل عن الدرس</span></button><p class="ai-hint">مش فاهم حاجة في الدرس؟ اكتب سؤالك والمساعد يجاوبك بالعامية، مكتوب وتقدر تسمعه.</p><div class="ai-panel" id="ai-panel" hidden></div></section>';
+  function slug(){
+    var h=window.location.hash||'';
+    if(h.indexOf('/lesson')===-1) return '';
+    var m=h.match(/[?&]id=([\w-]+)/); if(m) return m[1];
+    m=h.match(/\/lesson\/([\w-]+)/); return m?m[1]:'';
+  }
+  function bind(btn){
+    if(btn.dataset.bound) return; btn.dataset.bound='1';
+    btn.addEventListener('click',function(){
+      if(window.__bsAI){window.__bsAI();return;}
+      var sc=document.createElement('script'); sc.src='/ai/lesson-ai.js?v=5'; sc.async=true;
+      sc.onload=function(){ if(window.__bsAI) window.__bsAI(); };
+      document.head.appendChild(sc);
+    });
+  }
+  function ensure(){
+    var id=slug();
+    var old=document.getElementById('ai-open');
+    if(!id){ if(old && old.closest('section.ai')) old.closest('section.ai').remove(); return; }
+    var h1=document.querySelector('main h1')||document.querySelector('h1');
+    if(!h1) return;
+    if(old){
+      if(old.dataset.lesson!==id){ old.dataset.lesson=id; var pn=document.getElementById('ai-panel'); if(pn){pn.setAttribute('hidden','');pn.innerHTML='';} var lb=old.querySelector('.ai-label'); if(lb) lb.textContent='اسأل عن الدرس'; old.setAttribute('aria-expanded','false'); }
+      return;
+    }
+    var wrap=document.createElement('div'); wrap.innerHTML=MARK;
+    var sec=wrap.firstChild; sec.querySelector('#ai-open').dataset.lesson=id;
+    h1.parentNode.insertBefore(sec, h1.nextSibling);
+    bind(sec.querySelector('#ai-open'));
+  }
+  var t=null;
+  function schedule(){ if(t) return; t=setTimeout(function(){t=null;ensure();},120); }
+  window.addEventListener('hashchange',function(){setTimeout(ensure,60);});
+  window.addEventListener('popstate',schedule);
+  document.addEventListener('DOMContentLoaded',schedule);
+  new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true});
+  schedule();
+})();</script>
 </body>
 </html>

@@ -17,6 +17,8 @@
   }
 
   function slug() {
+    var btn = document.getElementById('ai-open');
+    if (btn && btn.dataset && btn.dataset.lesson) return btn.dataset.lesson;
     var m = window.location.pathname.match(/\/lesson\/([a-z0-9-]+)\/?/);
     return m ? m[1] : '';
   }
