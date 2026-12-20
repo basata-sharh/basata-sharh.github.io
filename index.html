@@ -140,11 +140,15 @@ section.ar-dl-hero:before{content:"";position:absolute;inset-inline-start:-46px;
 
 <script>(function(){
   var MARK='<section class="ai" aria-label="مساعد الدرس"><button class="ai-open" type="button" id="ai-open" aria-expanded="false" aria-controls="ai-panel"><span class="ai-ico" aria-hidden="true">&#10022;</span><span class="ai-label">اسأل عن الدرس</span></button><p class="ai-hint">مش فاهم حاجة في الدرس؟ اكتب سؤالك والمساعد يجاوبك بالعامية، مكتوب وتقدر تسمعه.</p><div class="ai-panel" id="ai-panel" hidden></div></section>';
+  var TITLES={"الاسم الممدود":"mamdoood","الحرية الفكرية":"al-hurriyya-al-fikriyya","حقوق الإنسان بين العالمية والخصوصية":"huquq-al-insan","الخُلق جوهر الفضيلة":"khuluq-jawhar-fadila","البدل وأنواعه":"badal","الممنوع من الصرف: الأسباب والعلامات":"mamnou","بناء الفعل للمجهول":"majhool","أثر الكلمة وحفظ اللسان":"skills-u2-l3-kalima-lisan","تحليل قصيدة: البنية والإيقاع":"qasida","اسما الزمان والمكان":"zaman","يا أخي الإنسان":"ya-akhi-al-insan","ظن وأخواتها":"zanna","اسم التفضيل":"ism-tafdil","الكناية: أنواعها ودلالتها":"kinaya","العلم بين القانون والضمير":"ilm-qanun-damir","المجاز المرسل وعلاقاته":"majaz","التوكيد":"tawkeed","الاسم المنقوص":"manqoos","التشبيه: الأركان والأنواع":"tashbih","الاسم المقصور":"maqsoor","ألف الوصل وهمزة القطع":"hamzat-wasl-qat","أسلوب النداء: المنادى المعرب والمبني":"nidaa","منهجية الإجابة في امتحان النصوص":"manhajiya","اسم الآلة":"ala","بين الذوق والعقل":"skills-u2-l2-dhawq","الحال":"hal","أسلوبا المدح والذم":"madh","كان وأخواتها":"kan","اسم المفعول":"ism-mafoul","الاستعارة التصريحية والمكنية":"istiara","النص الحجاجي: الحجج والروابط":"hijaj","كاد وأخواتها":"kada","التمييز":"tamyeez","العِلم نور":"ilm-nur","الهمزة المتوسطة":"hamza-mutawassita","اسم الفاعل":"ism-fail","صيغ المبالغة":"mubalagha","الهمزة المتطرفة":"hamza-mutatarrefa","المعطوف وحروف العطف":"atf","الأسماء الخمسة وإعرابها بالحروف":"asmaa-khamsa","النعت الحقيقي والسببي":"naat","التقنية وصناعة الرأي العام":"skills-u2-l1-tech-raay","المستثنى":"mustathna","إن وأخواتها":"inna"};
   function slug(){
     var h=window.location.hash||'';
     if(h.indexOf('/lesson')===-1) return '';
     var m=h.match(/[?&]id=([\w-]+)/); if(m) return m[1];
-    m=h.match(/\/lesson\/([\w-]+)/); return m?m[1]:'';
+    m=h.match(/\/lesson\/([\w-]+)/); if(m) return m[1];
+    var t=document.querySelector('main h1')||document.querySelector('h1');
+    t=t?t.textContent.replace(/\s+/g,' ').trim():'';
+    return TITLES[t]||'';
   }
   function bind(btn){
     if(btn.dataset.bound) return; btn.dataset.bound='1';
