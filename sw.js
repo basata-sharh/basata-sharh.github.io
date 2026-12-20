@@ -1,5 +1,5 @@
 /* ببساطة شرح المنهج — service worker */
-const CACHE = 'basata-v6';
+const CACHE = 'basata-v7';
 const SHELL = [
     '/',
     '/index.html',
