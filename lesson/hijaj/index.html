@@ -75,6 +75,30 @@ footer{background:#0d3527;color:#e9e1cf;padding:22px 0;font-size:13.5px;margin-t
 footer .wrap{display:flex;flex-direction:column;gap:6px}
 footer a{color:var(--gold);text-decoration:none}
 footer p{margin:0;opacity:.9}
+.ai{margin:20px 0 4px}
+.ai-open{display:inline-flex;align-items:center;gap:9px;background:var(--green);color:#f7f1e3;border:0;border-radius:12px;padding:12px 20px;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;box-shadow:0 6px 16px rgba(17,72,54,.18)}
+.ai-open:hover{filter:brightness(1.07)}
+.ai-open .ai-ico{color:var(--gold);font-size:15px}
+.ai-hint{margin:8px 0 0;font-size:12.5px;color:var(--ink2)}
+.ai-panel{margin-top:14px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px}
+.ai-panel[hidden]{display:none}
+.ai-label{display:block;font-size:13px;font-weight:600;color:var(--ink2)}
+.ai-input{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;font-size:16px;line-height:1.7;resize:vertical}
+.ai-input:focus{outline:2px solid rgba(201,162,39,.5);outline-offset:1px}
+.ai-row{margin-top:10px}
+.ai-send{background:var(--green);color:#f7f1e3;border:0;border-radius:10px;padding:10px 22px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.ai-send[disabled]{opacity:.6;cursor:default}
+.ai-note{margin:8px 0 0;font-size:12px;line-height:1.7;color:var(--ink2)}
+.ai-out{margin-top:4px}
+.ai-wait{margin:12px 0 0;font-size:13.5px;color:var(--ink2)}
+.ai-err{margin:12px 0 0;font-size:13.5px;color:#8a2d1f;background:rgba(138,45,31,.07);border-radius:10px;padding:10px 12px}
+.ai-answer{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.ai-text{margin:0;font-size:15px;line-height:2;white-space:pre-wrap;color:var(--ink)}
+.ai-bar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ai-btn{background:transparent;border:1px solid var(--line);border-radius:9px;padding:7px 14px;font-family:inherit;font-size:12.5px;color:var(--green);cursor:pointer}
+.ai-btn:hover{background:rgba(17,72,54,.06)}
+.ai-msg p{margin:0 0 8px;font-size:14px}
+.ai-link{font-weight:700}
 </style>
 </head>
 <body>
@@ -90,6 +114,15 @@ footer p{margin:0;opacity:.9}
 <h1>النص الحجاجي: الحجج والروابط</h1>
 <p class="lead">الحجة تقوم على مقدمة ونتيجة، والروابط الحجاجية تكشف اتجاه الاستدلال: تعليل، أو استدراك، أو نتيجة.</p>
 <div class="chips"><span class="chip">12 دقائق قراءة</span><span class="chip">الوحدة 3</span></div>
+<section class="ai" aria-label="مساعد الدرس">
+  <button class="ai-open" type="button" id="ai-open" aria-expanded="false" aria-controls="ai-panel">
+    <span class="ai-ico" aria-hidden="true">&#10022;</span>
+    <span>اسأل عن الدرس</span>
+  </button>
+  <p class="ai-hint">مساعد ذكي يجاوبك على اللي مش فاهمه في الدرس ده، بالعامية، مكتوب ومقروء.</p>
+  <div class="ai-panel" id="ai-panel" hidden></div>
+</section>
+
 <div class="card"><h2>أهداف الدرس</h2><ul><li>تستخرج الحجج وترتبها بحسب قوتها في النص.</li><li>تحلل الروابط الحجاجية وأثرها في الإقناع.</li></ul></div>
 <div class="card"><h2>القاعدة باختصار</h2><p>الحجة تقوم على مقدمة ونتيجة، والروابط الحجاجية تكشف اتجاه الاستدلال: تعليل، أو استدراك، أو نتيجة.</p></div>
 <div class="card"><h2>مثال معرَب</h2><blockquote>إنّ العلمَ لا يُنالُ إلّا بالصبرِ، لكنّ الصبرَ وحده لا يكفي.</blockquote><p class="answer">«إنّ» توكيد، و«لا... إلّا» حصر، و«لكنّ» استدراك يحدّ من الحكم الأول.</p></div>
@@ -103,5 +136,6 @@ footer p{margin:0;opacity:.9}
     <p>دروس مشروحة بالفيديو وحل أسئلة الكتاب وملخصات، من إعداد يوسف شها. <a href="/lessons/">كل الدروس</a> · <a href="/app/basata-sharh.apk">نزّل تطبيق أندرويد</a></p>
   </div>
 </footer>
+<script>(function(){var b=document.getElementById('ai-open');if(!b)return;b.addEventListener('click',function(){if(window.__bsAI){window.__bsAI();return;}var s=document.createElement('script');s.src='/ai/lesson-ai.js?v=1';s.async=true;s.onload=function(){if(window.__bsAI)window.__bsAI();};document.head.appendChild(s);});})();</script>
 </body>
 </html>

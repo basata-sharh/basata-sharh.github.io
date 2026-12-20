@@ -1,5 +1,5 @@
 /* ببساطة شرح المنهج — service worker */
-const CACHE = 'basata-v5';
+const CACHE = 'basata-v6';
 const SHELL = [
     '/',
     '/index.html',
@@ -68,10 +68,10 @@ self.addEventListener('fetch', (event) => {
             const fresh = await networkFirst(request, 4000);
             if (fresh && fresh.ok) {
                 const cache = await caches.open(CACHE);
-                cache.put('/index.html', fresh.clone()).catch(() => undefined);
+                cache.put(request, fresh.clone()).catch(() => undefined);
                 return fresh;
             }
-            const cached = await caches.match('/index.html');
+            const cached = await caches.match(request);
             if (cached) return cached;
             const offline = await caches.match('/offline.html');
             return offline || new Response('', { status: 503, statusText: 'offline' });
