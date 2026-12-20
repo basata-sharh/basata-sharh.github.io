@@ -159,8 +159,10 @@ section.ar-dl-hero:before{content:"";position:absolute;inset-inline-start:-46px;
     var id=slug();
     var old=document.getElementById('ai-open');
     if(!id){ if(old && old.closest('section.ai')) old.closest('section.ai').remove(); return; }
+    if(document.querySelector('form input[type="tel"]')){ if(old&&old.closest('section.ai')) old.closest('section.ai').remove(); return; }
     var h1=document.querySelector('main h1')||document.querySelector('h1');
     if(!h1) return;
+    if(h1.textContent.replace(/\s+/g,' ').trim()==='ادخل بالرقم والاسم'){ if(old&&old.closest('section.ai')) old.closest('section.ai').remove(); return; }
     if(old){
       if(old.dataset.lesson!==id){ old.dataset.lesson=id; var pn=document.getElementById('ai-panel'); if(pn){pn.setAttribute('hidden','');pn.innerHTML='';} var lb=old.querySelector('.ai-label'); if(lb) lb.textContent='اسأل عن الدرس'; old.setAttribute('aria-expanded','false'); }
       return;
