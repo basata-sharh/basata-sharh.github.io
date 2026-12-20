@@ -1,5 +1,5 @@
 /* ببساطة شرح المنهج — service worker */
-const CACHE = 'basata-v7';
+const CACHE = 'basata-v8';
 const SHELL = [
     '/',
     '/index.html',
@@ -35,7 +35,7 @@ function networkFirst(request, timeoutMs) {
             settled = true;
             resolve(null);
         }, timeoutMs);
-        fetch(request).then((response) => {
+        fetch(request, { cache: 'no-store' }).then((response) => {
             if (settled) return;
             settled = true;
             clearTimeout(timer);
@@ -65,7 +65,7 @@ self.addEventListener('fetch', (event) => {
 
     if (request.mode === 'navigate') {
         event.respondWith((async () => {
-            const fresh = await networkFirst(request, 4000);
+            const fresh = await networkFirst(request, 10000);
             if (fresh && fresh.ok) {
                 const cache = await caches.open(CACHE);
                 cache.put(request, fresh.clone()).catch(() => undefined);
