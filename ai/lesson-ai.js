@@ -198,9 +198,13 @@
 
       if (data.lesson_left != null && data.day_left != null) {
         var left = Math.min(data.lesson_left, data.day_left);
-        out.appendChild(el('p', 'ai-note', left > 0
-          ? 'فاضل لك ' + left + ' سؤال النهاردة.'
-          : 'ده آخر سؤال ليك النهاردة.'));
+        var word;
+        if (left === 0) word = 'ده آخر سؤال ليك النهاردة.';
+        else if (left === 1) word = 'فاضل لك سؤال واحد النهاردة.';
+        else if (left === 2) word = 'فاضل لك سؤالين النهاردة.';
+        else if (left <= 10) word = 'فاضل لك ' + left + ' أسئلة النهاردة.';
+        else word = 'فاضل لك ' + left + ' سؤال النهاردة.';
+        out.appendChild(el('p', 'ai-note', word));
       }
       p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
