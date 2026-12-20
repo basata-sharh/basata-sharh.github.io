@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://basata-sharh.github.io/sitemap.xml

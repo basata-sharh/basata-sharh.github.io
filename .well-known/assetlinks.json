@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.basata.sharh",
+      "sha256_cert_fingerprints": [
+        "0B:49:C1:70:B8:2F:73:46:F3:1D:76:2B:12:0E:21:0E:9F:C4:25:1D:24:CB:77:4C:41:68:7B:33:E2:F8:1C:C1"
+      ]
+    }
+  }
+]

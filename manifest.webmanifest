@@ -1,0 +1,19 @@
+{
+    "name": "ببساطة شرح المنهج — اللغة العربية",
+    "short_name": "ببساطة شرح المنهج",
+    "description": "شرح وحل أسئلة منهج اللغة العربية للثانية باكالوريا.",
+    "lang": "ar",
+    "dir": "rtl",
+    "start_url": "/#/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#faf3e2",
+    "theme_color": "#114836",
+    "categories": ["education"],
+    "icons": [
+        { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ]
+}
