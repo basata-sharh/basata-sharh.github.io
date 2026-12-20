@@ -227,12 +227,12 @@
       build(panel);
       panel.removeAttribute('hidden');
       btn.setAttribute('aria-expanded', 'true');
-      btn.querySelector('span:last-child').textContent = 'اقفل المساعد';
+      (btn.querySelector('.ai-label') || btn).textContent = 'اقفل المساعد';
     } else {
       stopSpeaking();
       panel.setAttribute('hidden', '');
       btn.setAttribute('aria-expanded', 'false');
-      btn.querySelector('span:last-child').textContent = 'اسأل عن الدرس';
+      (btn.querySelector('.ai-label') || btn).textContent = 'اسأل عن الدرس';
     }
   };
 
