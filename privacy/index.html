@@ -52,6 +52,14 @@
     display:inline-block; background:var(--green); color:var(--cream);
     border-radius:999px; padding:3px 12px; font-size:13px; margin-bottom:10px;
   }
+.del-form{margin:16px 0 6px;border:1px solid rgba(17,72,54,.14);background:#fffdf7;border-radius:14px;padding:16px}
+.del-label{display:block;font-size:13px;font-weight:600;color:#4f645d;margin:10px 0 0}
+.del-label:first-child{margin-top:0}
+.del-input{width:100%;margin-top:6px;padding:11px 12px;border:1px solid rgba(17,72,54,.14);border-radius:10px;background:#fff;color:#1b2b26;font-family:inherit;font-size:16px;line-height:1.7}
+.del-btn{margin-top:14px;background:#114836;color:#f7f1e3;border:0;border-radius:10px;padding:11px 24px;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
+.del-btn[disabled]{opacity:.6;cursor:default}
+.del-msg{margin:10px 0 0;font-size:13.5px;line-height:1.8;color:#114836}
+.del-msg.bad{color:#8a2d1f}
 </style>
 </head>
 <body>
@@ -68,7 +76,7 @@
   <p>الصفحة دي بتشرح إيه البيانات اللي منصة وتطبيق «بساطة شرح المنهج» بيجمعوها، وليه، وفين بتتخزن، وإزاي تقدر تطلب حذفها. من غير لف ودوران: مفيش إعلانات، مفيش تتبع، ومفيش بيع بيانات.</p>
 
   <h2>١) مين المسؤول عن البيانات</h2>
-  <p>المنصة والتطبيق يديرهم صاحب المنصة (مستر يوسف)، وهو المسؤول عن البيانات اللي بتتجمع من خلالهم. أي سؤال أو طلب يخص بياناتك يتبعت على: <strong>[البريد الإلكتروني]</strong>.</p>
+  <p>المنصة والتطبيق يديرهم صاحب المنصة (مستر يوسف)، وهو المسؤول عن البيانات اللي بتتجمع من خلالهم. أي سؤال أو طلب يخص بياناتك تقدر تبعته من الفورم اللي في القسم ٧ تحت.</p>
 
   <h2>٢) إيه البيانات اللي بنجمعها</h2>
   <table>
@@ -129,12 +137,16 @@
   <p>بنحتفظ ببياناتك طول ما حسابك موجود. لو طلبت حذف الحساب، بنحذف الاسم والرقم والتقدم وإجابات المراجعة المرتبطة بيك، ومش بنحتفظ بنسخة بعد كده إلا لو فيه التزام قانوني بيطلب غير كده.</p>
 
   <h2 id="delete">٧) حذف الحساب والبيانات</h2>
-  <p>تقدر تطلب حذف حسابك وكل البيانات المرتبطة بيه في أي وقت:</p>
-  <ul>
-    <li>ابعت من نفس رقم الموبايل المسجل رسالة على <strong>[البريد الإلكتروني]</strong> مكتوب فيها «حذف حسابي» والاسم والرقم.</li>
-    <li>هنأكد الطلب من نفس الرقم، وبننفذ الحذف خلال ٣٠ يوم كحد أقصى.</li>
-    <li>الحذف نهائي: الاسم والرقم والتقدم بيتشالوا، ومش هتقدر تدخل تاني بالحساب ده إلا لو عملت حساب جديد.</li>
-  </ul>
+  <p>تقدر تطلب حذف حسابك وكل البيانات المرتبطة بيه من هنا على طول، من غير ما تبعته لحد. اكتب رقم الموبايل اللي سجلت بيه، واكتب عايز تحذف إيه، والطلب بيوصل لصاحب المنصة.</p>
+  <form class="del-form" id="del-form" novalidate>
+    <label class="del-label" for="del-phone">رقم الموبايل</label>
+    <input class="del-input" id="del-phone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01012345678" maxlength="20" />
+    <label class="del-label" for="del-note">عايز تحذف إيه؟</label>
+    <textarea class="del-input" id="del-note" name="note" rows="3" maxlength="300" placeholder="مثال: عايز أحذف حسابي وكل تقدمي"></textarea>
+    <button class="del-btn" type="submit" id="del-send">ابعت طلب الحذف</button>
+    <p class="del-msg" id="del-msg" role="status" aria-live="polite"></p>
+  </form>
+  <p>هنراجع الطلب على الرقم اللي كتبته قبل ما ننفذه، وبننفذ الحذف خلال ٣٠ يوم كحد أقصى. الحذف نهائي: الاسم والرقم والتقدم بيتشالوا، ومش هتقدر تدخل تاني بالحساب ده إلا لو عملت حساب جديد.</p>
 
   <h2>٨) حقوقك</h2>
   <ul>
@@ -165,12 +177,42 @@
   <p>لو غيّرنا حاجة في السياسة دي، بنحدّث تاريخ «آخر تحديث» فوق. التغييرات المهمة بنبلّغ بيها جوه المنصة قبل ما تتنفذ.</p>
 
   <h2>١٤) التواصل</h2>
-  <p>أي سؤال عن الخصوصية أو طلب يخص بياناتك: <strong>[البريد الإلكتروني]</strong></p>
+  <p>أي سؤال عن الخصوصية أو طلب يخص بياناتك، ابعته من الفورم اللي في القسم ٧ فوق، وهو بيوصل لصاحب المنصة على طول.</p>
 
   <footer>
     بساطة شرح المنهج — منصة شرح وحل أسئلة منهج اللغة العربية للثانية باكالوريا.
   </footer>
 
 </main>
+<script>(function(){
+  var F='https://lfxwykvkuydgeivsyrfk.supabase.co/rest/v1/rpc/app_request_deletion';
+  var K='sb_publishable__Fqdjt2J7saws84gzER7Uw_WJ2F4pnH';
+  var f=document.getElementById('del-form'); if(!f) return;
+  var ph=document.getElementById('del-phone'), nt=document.getElementById('del-note');
+  var btn=document.getElementById('del-send'), msg=document.getElementById('del-msg');
+  var THANKS='وصلنا طلبك. صاحب المنصة هيراجعه على الرقم اللي كتبته، وهيتنفذ خلال ٣٠ يوم كحد أقصى.';
+  var busy=false;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(busy) return;
+    var p=(ph.value||'').replace(/[\s\-().]/g,'');
+    if(p.length<6){ msg.className='del-msg bad'; msg.textContent='اكتب رقم الموبايل اللي سجلت بيه الأول.'; ph.focus(); return; }
+    busy=true; btn.disabled=true; btn.textContent='بيبعت…'; msg.textContent=''; msg.className='del-msg';
+    var x=new XMLHttpRequest();
+    x.open('POST',F,true);
+    x.setRequestHeader('Content-Type','application/json');
+    x.setRequestHeader('apikey',K);
+    x.setRequestHeader('Authorization','Bearer '+K);
+    x.timeout=25000;
+    var done=function(ok){
+      busy=false; btn.disabled=false; btn.textContent='ابعت طلب الحذف';
+      if(ok){ msg.className='del-msg'; msg.textContent=THANKS; f.reset(); }
+      else { msg.className='del-msg bad'; msg.textContent='مش قادر أبعت دلوقتي. اتأكد من النت وجرّب تاني.'; }
+    };
+    x.onload=function(){ done(x.status>=200 && x.status<300); };
+    x.onerror=x.ontimeout=function(){ done(false); };
+    x.send(JSON.stringify({p_phone:ph.value, p_note:nt.value}));
+  });
+})();</script>
 </body>
 </html>
