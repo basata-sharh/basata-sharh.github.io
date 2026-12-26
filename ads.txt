@@ -1,0 +1,9 @@
+# ads.txt for basata-sharh.github.io (Basata Sharh Al-Manhag)
+# Purpose: list the ad networks allowed to sell this site's ad space.
+# The Google AdSense line stays commented out until the publisher ID exists.
+# When the AdSense account is approved: remove the leading "# " from the
+# google.com line below and replace pub-0000000000000000 with the real
+# publisher ID (pub-XXXXXXXXXXXXXXXX). Until then this file authorises
+# no one, which is the correct state for a site with no ads running yet.
+#
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
